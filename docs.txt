@@ -1,0 +1,41 @@
+﻿TÀI LIỆU PHÂN TÍCH NGHIỆP VỤ (BA) - ỨNG DỤNG ĐĂNG KÝ THĂM THÂN QUÂN NHÂN
+1. TỔNG QUAN DỰ ÁN
+* Tên ứng dụng: Hệ thống Quản lý Thăm thân Quân đội.
+* Mục tiêu: Hiện đại hóa quy trình đăng ký, xét duyệt và quản lý người thân đến thăm quân nhân tại các đơn vị, đảm bảo tính bảo mật và trật tự.
+2. ĐỐI TƯỢNG SỬ DỤNG (ACTORS)
+1. Người thân (Người dùng): Cá nhân có nhu cầu thăm quân nhân.
+2. Quản trị viên (Admin): Cán bộ trực ban, chỉ huy hoặc người có thẩm quyền tại đơn vị.
+3. CÁC TÍNH NĂNG CHI TIẾT
+3.1. Quản lý Tài khoản
+* Đăng ký tài khoản:
+   * Thông tin bắt buộc: Họ tên, Số điện thoại, Số CCCD, Ảnh chụp mặt trước/sau CCCD.
+   * Mật khẩu bảo mật.
+* Trạng thái phê duyệt: Sau khi đăng ký, tài khoản ở trạng thái "Chờ duyệt". Admin kiểm tra thông tin thực tế để kích hoạt tài khoản.
+* Đăng nhập: Truy cập bằng số điện thoại và mật khẩu đã duyệt.
+3.2. Quản lý Lịch hẹn (Dành cho Người thân)
+* Tạo yêu cầu thăm gặp:
+   * Thông tin quân nhân: Họ tên, Cấp bậc/Chức vụ (nếu cần), Đơn vị (chọn từ danh sách thả xuống).
+   * Thông tin lịch hẹn: Ngày thăm, Khung giờ (Sáng/Chiều), Lý do thăm.
+   * Quan hệ: Chọn quan hệ với quân nhân (Bố mẹ, Vợ/Chồng, Anh chị em...).
+* Theo dõi yêu cầu: Xem danh sách lịch hẹn với các trạng thái:
+   * Đang chờ: Đang chờ Admin xem xét.
+   * Đã duyệt: Được phép đến thăm (Kèm hướng dẫn/mã QR nếu có).
+   * Từ chối: Không được duyệt (Kèm lý do cụ thể từ đơn vị).
+3.3. Quản lý & Xét duyệt (Dành cho Admin)
+* Duyệt tài khoản: Kiểm tra hồ sơ người thân mới đăng ký để đảm bảo đúng đối tượng.
+* Duyệt yêu cầu thăm gặp:
+   * Xem danh sách các yêu cầu trong ngày/tuần.
+   * Đối soát với lịch huấn luyện, trực chiến của đơn vị.
+   * Nhấn "Duyệt" hoặc "Từ chối" (phải nhập lý do nếu từ chối).
+* Báo cáo: Thống kê số lượng khách đến thăm theo ngày để sắp xếp cán bộ đón tiếp.
+4. QUY TRÌNH NGHIỆP VỤ (WORKFLOW)
+1. Đăng ký: Người thân gửi yêu cầu đăng ký tài khoản + Ảnh CCCD.
+2. Xác minh: Admin kiểm tra tính chính xác -> Duyệt tài khoản.
+3. Đặt lịch: Người thân đăng nhập -> Điền form đặt lịch hẹn.
+4. Phê duyệt lịch: Admin nhận thông báo -> Kiểm tra lịch đơn vị -> Phản hồi kết quả.
+5. Thực hiện: Người thân nhận thông báo "Đã duyệt" -> Đến cổng doanh trại đúng giờ quy định.
+5. CÁC ĐỀ XUẤT NÂNG CAO (Gợi ý bổ sung)
+* Thông báo đẩy (Notification): Gửi thông báo ngay khi Admin phê duyệt hoặc từ chối lịch hẹn.
+* Mã QR truy cập: Khi lịch hẹn được duyệt, hệ thống cấp 1 mã QR. Vệ binh tại cổng chỉ cần quét mã để kiểm tra nhanh thông tin, rút ngắn thời gian chờ đợi.
+* Hướng dẫn nội quy: Hiển thị tự động các quy định của doanh trại (Trang phục, quay phim chụp ảnh, vật phẩm cấm) ngay sau khi lịch hẹn được duyệt.
+* Lưu thông tin định danh: Tự động điền thông tin quân nhân cho các lần đăng ký sau để tăng trải nghiệm người dùng.
